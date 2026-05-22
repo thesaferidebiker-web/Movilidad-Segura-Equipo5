@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Movilidad Segura</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    color:white;
+    background:#000;
+}
+
+/* HERO */
+.hero{
+    position:relative;
+    height:100vh;
+    background:url('fondo_portada_hd.png') no-repeat center center;
+    background-size:cover;
+}
+
+/* OVERLAY */
+.overlay{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:linear-gradient(to right,rgba(0,0,0,.85),rgba(0,0,0,.2));
+}
+
+/* LOGO */
+.logo{
+    position:absolute;
+    top:20px;
+    left:20px;
+    width:150px;
+    z-index:2;
+}
+
+/* MENU */
+.menu-app{
+    position:absolute;
+    top:20px;
+    right:20px;
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.12);
+    padding:12px 16px;
+    border-radius:25px;
+    backdrop-filter:blur(18px);
+    box-shadow:0 8px 25px rgba(0,0,0,.35);
+    z-index:2;
+    opacity:0;
+    transform:translateY(-20px) scale(.95);
+    pointer-events:none;
+    transition:.45s ease;
+}
+
+.menu-app.active{
+    opacity:1;
+    transform:translateY(0) scale(1);
+    pointer-events:auto;
+}
+
+.menu-app .item{
+    padding:11px 18px;
+    border-radius:18px;
+    color:#e2e8f0;
+    font-size:14px;
+    font-weight:bold;
+    cursor:pointer;
+    background:rgba(255,255,255,.05);
+    transition:.3s;
+}
+
+.menu-app .item:hover{
+    background:#0ee0e7;
+    color:#001018;
+}
+
+/* TEXTO */
+.hero-content{
+    position:absolute;
+    top:50%;
+    left:5%;
+    transform:translateY(-50%);
+    max-width:500px;
+}
+
+.hero h1{
+    font-size:60px;
+    margin:0;
+    color:#258386;
+    text-shadow:0 0 15px rgba(52, 200, 211, 0.6);
+}
+
+.hero p{
+    margin-top:15px;
+    font-size:18px;
+    color:#cbd5f5;
+}
+
+/* BOTON */
+.btn-glow{
+    margin-top:20px;
+    display:inline-block;
+    padding:12px 25px;
+    border-radius:30px;
+    color:#0ee0e7;
+    border:2px solid #0ee0e7;
+    cursor:pointer;
+    
+}
+
+/* VENTANA */
+.contenido-box{
+    position:absolute;
+    top:50%;
+    right:30px;
+    transform:translateY(-50%);
+    width:360px;
+    max-height:75vh;
+    overflow-y:auto;
+    background:rgba(0,0,0,.88);
+    border-radius:15px;
+    box-shadow:0 0 20px rgba(0,255,255,.3);
+    backdrop-filter:blur(10px);
+    z-index:3;
+    display:none;
+}
+
+.app-header{
+    position:relative;
+    padding:18px 60px 18px 20px;
+    background:linear-gradient(90deg,#000,#081423);
+}
+
+.app-header h2{
+    margin:0;
+    color:#0ee0e7;
+}
+
+.close-btn{
+    position:absolute;
+    top:10px;
+    right:10px;
+    width:38px;
+    height:38px;
+    border:none;
+    border-radius:50%;
+    background:rgba(255,255,255,.06);
+    color:#0ee0e7;
+    font-size:22px;
+    cursor:pointer;
+}
+
+.app-body{
+    padding:20px;
+}
+
+/* CARDS */
+.info-sonora{
+    background:#06111f;
+    padding:60px 30px;
+}
+
+.info-sonora h2{
+    text-align:center;
+    color:#0ee0e7;
+    margin-bottom:30px;
+}
+
+.grid-sonora{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card-sonora{
+    background:#0b1729;
+    padding:25px;
+    border-radius:15px;
+}
+
+/* JUEGO */
+.quiz-btn{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    border-radius:10px;
+    background:#0ee0e7;
+    color:#001018;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+#resultadoJuego{
+    margin-top:15px;
+    font-weight:bold;
+    color:#0ee0e7;
+}
+
+/* FOOTER */
+.footer{
+    background:#000;
+    padding:15px;
+    text-align:center;
+}
+
+/* CELULAR */
+@media(max-width:768px){
+
+.hero h1{
+    font-size:38px;
+}
+
+.contenido-box{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    max-height:100%;
+    transform:none;
+    border-radius:0;
+}
+}
+
+/* ===== ANIMACIÓN DE LETRAS ===== */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero h1 span {
+    display: inline-block;
+    opacity: 0;
+    animation: fadeUp 0.6s forwards;
+}
+
+/* delay automático por letra */
+.hero h1 span:nth-child(1){ animation-delay:0.1s;}
+.hero h1 span:nth-child(2){ animation-delay:0.2s;}
+.hero h1 span:nth-child(3){ animation-delay:0.3s;}
+.hero h1 span:nth-child(4){ animation-delay:0.4s;}
+.hero h1 span:nth-child(5){ animation-delay:0.5s;}
+.hero h1 span:nth-child(6){ animation-delay:0.6s;}
+.hero h1 span:nth-child(7){ animation-delay:0.7s;}
+.hero h1 span:nth-child(8){ animation-delay:0.8s;}
+.hero h1 span:nth-child(9){ animation-delay:0.9s;}
+.hero h1 span:nth-child(10){ animation-delay:1s;}
+
+/* ===== BOTÓN MEJORADO ===== */
+.btn-glow {
+    margin-top: 25px;
+    display: inline-block;
+    padding: 14px 32px;
+    border-radius: 40px;
+    color: #001018;
+    font-weight: bold;
+    font-size: 16px;
+    background: linear-gradient(135deg, #0ee0e7, #74f7ff);
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(14,224,231,.5);
+    transition: all .3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* brillo animado */
+.btn-glow::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,.4), transparent 60%);
+    transform: rotate(25deg);
+    animation: shine 3s infinite linear;
+}
+
+@keyframes shine {
+    0% { transform: translateX(-100%) rotate(25deg); }
+    100% { transform: translateX(100%) rotate(25deg); }
+}
+
+.btn-glow:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 35px rgba(14,224,231,.8);
+}
+
+/* ===== LOGO INFERIOR (CORREGIDO) ===== */
+.logo-bottom{
+    position:fixed;
+    bottom:20px;
+    left:20px;
+    width:70px;
+    z-index:2;
+    opacity:0.9;
+    transition:.3s ease;
+}
+
+.logo-bottom:hover{
+    opacity:1;
+    transform:scale(1.05);
+}
+
+/* responsive SOLO del logo */
+@media(max-width:768px){
+    .logo-bottom{
+        width:90px;
+        bottom:10px;
+        left:10px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+<div class="overlay"></div>
+
+<img src="logo1.png" class="logo">
+
+<nav class="menu-app">
+<div class="item" onclick="mostrar('entrevista')">Entrevista</div>
+<div class="item" onclick="mostrar('encuesta')">Encuesta</div>
+<div class="item" onclick="mostrar('transversalidad')">Transversalidad</div>
+<div class="item" onclick="mostrar('juego')">Juego</div>
+<div class="item" onclick="mostrar('basedatos')">Base de Datos</div>
+</nav>
+
+<div class="hero-content">
+<h1 class="cine-text">
+<span style="
+color:lab(73.01% -17.1 -32.57);
+text-shadow:
+0 0 5px #096f9b,
+0 0 15px #157097,
+0 0 30px rgba(20, 114, 155, 0.7);
+">
+Movilidad
+</span>
+
+<br>
+
+<span style="color:white;">
+Segura en moto
+</span>
+</h1>
+<p>Use your head, wear your helmet              
+</p>
+<p>(Usa la cabeza, ponte el casco)</p>
+<a class="btn-glow" onclick="mostrarMenu()">PRESIONA AQUÍ</a>
+</div>
+
+<div id="box" class="contenido-box"></div>
+</div>
+
+<section class="info-sonora">
+
+<h2>Accidentes de Motocicleta en Huatabampo, Sonora y Comunidades Cercanas</h2>
+
+<div class="grid-sonora">
+
+<div class="card-sonora">
+<h3> Problemática Actual</h3>
+<p>
+En los últimos años se ha registrado un aumento considerable de accidentes en motocicleta en Huatabampo y comunidades como Etchoropo, Las Milpas, Jupare, Moroncárit, Yavaros y Agiabampo.
+El uso de motocicletas ha crecido por ser un transporte económico y rápido.
+</p>
+</div>
+
+<div class="card-sonora">
+<h3> Principales Causas</h3>
+<p>
+• No portar casco de seguridad.<br>
+• Exceso de velocidad.<br>
+• Conducir menores de edad.<br>
+• Uso del celular mientras manejan.<br>
+• Falta de educación vial.<br>
+• Motocicletas sin luces o frenos.
+</p>
+</div>
+
+<div class="card-sonora">
+<h3> Zonas de Mayor Riesgo</h3>
+<p>
+Las carreteras hacia Las Bocas, Yavaros, Etchoropo y caminos rurales presentan alto riesgo por falta de señalización, poca iluminación y pavimento dañado.
+</p>
+</div>
+
+<div class="card-sonora">
+<h3> Consecuencias</h3>
+<p>
+Los accidentes generan fracturas, heridas graves, traumatismos craneales e incluso pérdidas humanas. Muchas familias resultan afectadas económicamente.
+</p>
+</div>
+
+<div class="card-sonora">
+<h3> Impacto Social</h3>
+<p>
+Los jóvenes representan gran parte de los involucrados en accidentes. Esto afecta estudios, trabajo y estabilidad familiar dentro de las comunidades.
+</p>
+</div>
+
+<div class="card-sonora">
+<h3> Soluciones Propuestas</h3>
+<p>
+• Uso obligatorio del casco.<br>
+• Campañas escolares.<br>
+• Mayor vigilancia vial.<br>
+• Cursos para motociclistas.<br>
+• Señalización de carreteras.<br>
+• Concientización comunitaria.
+</p>
+</div>
+
+<div class="card-sonora">
+<h3> Objetivo del Proyecto</h3>
+<p>
+Crear conciencia en estudiantes y ciudadanos sobre la importancia del casco, el respeto vial y la prevención de accidentes.
+</p>
+</div>
+
+<div class="card-sonora">
+<h3> Mensaje Final</h3>
+<p>
+Un casco no arruina tu peinado... puede salvar tu vida.
+Conduce con responsabilidad.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<div class="footer">
+<a href="https://www.instagram.com/thesafe_riderbiker" target="_blank" style="
+color:#0ee0e7;
+text-decoration:none;
+font-weight:bold;
+transition:.3s;
+">
+Instagram: @thesafe_riderbiker
+</a>
+</div>
+
+<script>
+
+function mostrarMenu(){
+document.querySelector(".menu-app").classList.add("active");
+}
+
+function cerrarBox(){
+document.getElementById("box").style.display="none";
+}
+
+function mostrar(seccion){
+
+const box=document.getElementById("box");
+box.style.display="block";
+
+/* ENCUESTA */
+if(seccion==="encuesta"){
+box.innerHTML=`
+
+<div class="app-header">
+<h2> Encuesta</h2>
+<button class="close-btn" onclick="cerrarBox()">✕</button>
+</div>
+
+<div class="app-body">
+
+<div style="
+background:rgba(255,255,255,0.04);
+padding:20px;
+border-radius:18px;
+border:1px solid rgba(14,224,231,0.18);
+box-shadow:0 0 20px rgba(14,224,231,0.08);
+text-align:center;
+">
+
+<h3 style="
+margin:0 0 15px 0;
+font-size:22px;
+color:#0ee0e7;
+">
+Tu opinión es importante
+</h3>
+
+<p style="
+font-size:14px;
+color:#cbd5f5;
+line-height:1.7;
+margin-bottom:18px;
+">
+Ayúdanos respondiendo nuestra encuesta sobre seguridad vial y uso correcto del casco en motocicleta.
+Tus respuestas serán utilizadas con fines educativos y estadísticos.
+</p>
+
+<a href="https://docs.google.com/forms/d/12ZaS90cRFswZYEs1Alm88R91JBCr4tTsEelhqMdo5iA/edit"
+target="_blank"
+style="
+display:inline-block;
+padding:14px 26px;
+border-radius:30px;
+text-decoration:none;
+font-weight:bold;
+font-size:15px;
+color:#001018;
+background:linear-gradient(145deg,#0ee0e7,#74f7ff);
+box-shadow:0 0 18px rgba(14,224,231,.45);
+transition:.3s;
+">
+
+ Responder Encuesta
+
+</a>
+
+<p style="
+margin-top:18px;
+font-size:13px;
+color:#94a3b8;
+">
+Tiempo estimado: 2 minutos
+</p>
+
+</div>
+
+</div>
+
+`;
+}
+
+else if(seccion==="entrevista"){
+box.innerHTML=`
+
+<div class="app-header">
+<h2>Entrevistas</h2>
+<button class="close-btn" onclick="cerrarBox()">✕</button>
+</div>
+
+<div class="app-body">
+
+<!-- VIDEO 1 -->
+<div style="
+background:rgba(255,255,255,0.04);
+padding:15px;
+border-radius:16px;
+margin-bottom:22px;
+border:1px solid rgba(14,224,231,0.18);
+box-shadow:0 0 18px rgba(14,224,231,0.08);
+">
+
+<h3 style="
+margin:0 0 12px 0;
+color:#0ee0e7;
+font-size:18px;
+text-align:center;
+">
+ Entrevista a Estudiante
+</h3>
+
+<video width="100%" controls style="
+border-radius:14px;
+box-shadow:0 0 12px rgba(0,0,0,.35);
+">
+<source src="alumno.mp4" type="video/mp4">
+Tu navegador no soporta video.
+</video>
+
+<p style="
+font-size:13px;
+color:#cbd5f5;
+margin-top:10px;
+text-align:center;
+">
+Opinión de un estudiante sobre el uso del casco y prevención.
+</p>
+
+</div>
+
+
+<!-- VIDEO 2 -->
+<div style="
+background:rgba(255,255,255,0.04);
+padding:15px;
+border-radius:16px;
+border:1px solid rgba(14,224,231,0.18);
+box-shadow:0 0 18px rgba(14,224,231,0.08);
+">
+
+<h3 style="
+margin:0 0 12px 0;
+color:#0ee0e7;
+font-size:18px;
+text-align:center;
+">
+ Entrevista a Tránsito
+</h3>
+
+<video width="100%" controls style="
+border-radius:14px;
+box-shadow:0 0 12px rgba(0,0,0,.35);
+">
+<source src="transito.mp4" type="video/mp4">
+Tu navegador no soporta video.
+</video>
+
+<p style="
+font-size:13px;
+color:#cbd5f5;
+margin-top:10px;
+text-align:center;
+">
+Recomendaciones oficiales para reducir accidentes.
+</p>
+
+</div>
+<!-- VIDEO 3 -->
+<div style="
+background:rgba(255,255,255,0.04);
+padding:15px;
+border-radius:16px;
+margin-top:22px;
+border:1px solid rgba(14,224,231,0.18);
+">
+
+<h3 style="
+color:#0ee0e7;
+text-align:center;
+">
+Entrevista a Docente
+</h3>
+
+<video width="100%" controls style="border-radius:14px;">
+<source src="docente.mp4" type="video/mp4">
+</video>
+
+<p style="
+font-size:13px;
+color:#cbd5f5;
+text-align:center;
+margin-top:10px;
+">
+Opinión docente sobre seguridad vial.
+</p>
+
+</div>
+
+</div>
+`;
+}
+
+/* JUEGO */
+else if(seccion==="juego"){
+box.innerHTML=`
+
+<div class="app-header">
+<h2>Juego de Seguridad Vial</h2>
+<button class="close-btn" onclick="cerrarBox()">✕</button>
+</div>
+
+<div class="app-body">
+
+<div style="
+background:rgba(255,255,255,.04);
+padding:18px;
+border-radius:18px;
+border:1px solid rgba(14,224,231,.18);
+">
+
+<h3 id="preguntaJuego" style="color:#0ee0e7;"></h3>
+
+<div id="opcionesJuego"></div>
+
+<p style="margin-top:15px;">
+Puntaje: <span id="puntosJuego">0</span>/8
+</p>
+
+<div id="resultadoFinal" style="
+margin-top:15px;
+font-weight:bold;
+color:#0ee0e7;
+"></div>
+
+</div>
+
+</div>
+`;
+iniciarJuego();
+}
+
+
+/* BASE DATOS */
+else if(seccion==="basedatos"){
+box.innerHTML=`
+<div class="app-header">
+<h2>Base de Datos</h2>
+<button class="close-btn" onclick="cerrarBox()">✕</button>
+</div>
+
+<div class="app-body">
+
+<iframe 
+src="https://docs.google.com/spreadsheets/d/1Bu5v9H0y3OB4lZgJFrJTSW6fucJ1GKF3zFK4bQ6RgYo/preview"
+width="100%"
+height="420"
+style="border:none; border-radius:12px; background:white;">
+</iframe>
+
+</div>
+`;
+}
+
+/* TRANSVERSALIDAD */
+else if(seccion==="transversalidad"){
+box.innerHTML=`
+
+<div class="app-header">
+<h2> Transversalidad</h2>
+<button class="close-btn" onclick="cerrarBox()">✕</button>
+</div>
+
+<div class="app-body">
+
+<div style="display:grid; gap:15px;">
+
+<div style="
+background:rgba(255,255,255,.04);
+padding:15px;
+border-radius:15px;
+border-left:4px solid #0ee0e7;
+">
+<h3 style="margin:0;color:#0ee0e7;"> Matemáticas</h3>
+<p style="margin-top:8px;color:#cbd5f5;">
+Se aplican encuestas, porcentajes, estadísticas y gráficas sobre accidentes y uso del casco.
+</p>
+<div style="
+background:#081423;
+padding:12px;
+border-radius:12px;
+margin-top:12px;
+">
+
+<h4 style="color:#74f7ff;">Datos Estadísticos</h4>
+
+<p style="color:#cbd5f5;">
+• 70% de accidentes involucran jóvenes.<br>
+• 55% no utilizaban casco.<br>
+• 40% ocurrieron de noche.
+</p>
+
+</div>
+</div>
+
+<div style="
+background:rgba(255,255,255,.04);
+padding:15px;
+border-radius:15px;
+border-left:4px solid #0ee0e7;
+">
+<h3 style="margin:0;color:#0ee0e7;"> Química</h3>
+<p style="margin-top:8px;color:#cbd5f5;">
+Se estudian materiales resistentes del casco como plástico ABS, policarbonato y espuma protectora.
+</p><div style="
+margin-top:12px;
+background:#081423;
+padding:12px;
+border-radius:12px;
+">
+
+<h4 style="color:#74f7ff;">Materiales del Casco</h4>
+
+<p style="color:#cbd5f5;">
+• ABS: resistente y ligero.<br>
+• Policarbonato: absorbe impactos.<br>
+• Espuma EPS: reduce daño cerebral.
+</p>
+
+</div>
+</div>
+
+<div style="
+background:rgba(255,255,255,.04);
+padding:15px;
+border-radius:15px;
+border-left:4px solid #0ee0e7;
+">
+<h3 style="margin:0;color:#0ee0e7;"> Formación Socioemocional</h3>
+<p style="margin-top:8px;color:#cbd5f5;">
+Promueve responsabilidad, autocuidado, empatía y toma de decisiones seguras.
+</p><div style="
+margin-top:12px;
+background:#081423;
+padding:15px;
+border-radius:12px;
+border-left:4px solid #0ee0e7;
+">
+
+<p style="
+color:#cbd5f5;
+font-style:italic;
+line-height:1.6;
+">
+“Un segundo de imprudencia puede cambiar una vida completa.”
+</p>
+
+</div>
+</div>
+
+<div style="
+background:rgba(255,255,255,.04);
+padding:15px;
+border-radius:15px;
+border-left:4px solid #0ee0e7;
+">
+<h3 style="margin:0;color:#0ee0e7;"> Historia</h3>
+
+<p style="margin-top:8px;color:#cbd5f5;">
+Analiza la evolución del transporte, normas viales y creación del casco como medida de seguridad.
+</p>
+
+<!-- LINEA DEL TIEMPO -->
+<div style="
+margin-top:18px;
+border-left:3px solid #0ee0e7;
+padding-left:18px;
+display:flex;
+flex-direction:column;
+gap:18px;
+">
+
+<div style="position:relative;">
+<div style="
+position:absolute;
+left:-27px;
+top:5px;
+width:12px;
+height:12px;
+border-radius:50%;
+background:#0ee0e7;
+box-shadow:0 0 10px #0ee0e7;
+"></div>
+
+<h4 style="margin:0;color:#74f7ff;">1885</h4>
+<p style="margin:5px 0 0 0;color:#cbd5f5;font-size:14px;">
+Se crea la primera motocicleta moderna por Gottlieb Daimler.
+</p>
+</div>
+
+<div style="position:relative;">
+<div style="
+position:absolute;
+left:-27px;
+top:5px;
+width:12px;
+height:12px;
+border-radius:50%;
+background:#0ee0e7;
+box-shadow:0 0 10px #0ee0e7;
+"></div>
+
+<h4 style="margin:0;color:#74f7ff;">1930</h4>
+<p style="margin:5px 0 0 0;color:#cbd5f5;font-size:14px;">
+Comienzan a utilizarse cascos básicos en competencias de motociclismo.
+</p>
+</div>
+
+<div style="position:relative;">
+<div style="
+position:absolute;
+left:-27px;
+top:5px;
+width:12px;
+height:12px;
+border-radius:50%;
+background:#0ee0e7;
+box-shadow:0 0 10px #0ee0e7;
+"></div>
+
+<h4 style="margin:0;color:#74f7ff;">1960</h4>
+<p style="margin:5px 0 0 0;color:#cbd5f5;font-size:14px;">
+Muchos países implementan leyes obligatorias del uso del casco.
+</p>
+</div>
+
+<div style="position:relative;">
+<div style="
+position:absolute;
+left:-27px;
+top:5px;
+width:12px;
+height:12px;
+border-radius:50%;
+background:#0ee0e7;
+box-shadow:0 0 10px #0ee0e7;
+"></div>
+
+<h4 style="margin:0;color:#74f7ff;">2000</h4>
+<p style="margin:5px 0 0 0;color:#cbd5f5;font-size:14px;">
+Aumentan campañas mundiales de educación vial y prevención de accidentes.
+</p>
+</div>
+
+<div style="position:relative;">
+<div style="
+position:absolute;
+left:-27px;
+top:5px;
+width:12px;
+height:12px;
+border-radius:50%;
+background:#0ee0e7;
+box-shadow:0 0 10px #0ee0e7;
+"></div>
+
+<h4 style="margin:0;color:#74f7ff;">Actualidad</h4>
+<p style="margin:5px 0 0 0;color:#cbd5f5;font-size:14px;">
+La seguridad vial busca reducir accidentes mediante tecnología, educación y conciencia social.
+</p>
+</div>
+
+</div>
+</div>
+
+</div>
+
+</div>
+
+`;
+}
+}
+
+/* FUNCIONES DEL JUEGO */
+function respuestaCorrecta(){
+document.getElementById("resultadoJuego").innerHTML="✅ Correcto, siempre usa casco.";
+}
+
+function respuestaIncorrecta(){
+document.getElementById("resultadoJuego").innerHTML="❌ Incorrecto. La respuesta correcta es casco.";
+}
+let preguntas = [
+{
+pregunta:"¿Qué debes usar al conducir moto?",
+opciones:["Casco","Gorra","Nada"],
+correcta:"Casco"
+},
+{
+pregunta:"¿Qué aumenta accidentes?",
+opciones:["Velocidad alta","Manejar atento","Usar casco"],
+correcta:"Velocidad alta"
+},
+{
+pregunta:"¿Qué protege la cabeza?",
+opciones:["Casco","Lentes","Playera"],
+correcta:"Casco"
+},
+{
+pregunta:"¿Puedes usar celular manejando?",
+opciones:["No","Sí","Siempre"],
+correcta:"No"
+},
+{
+pregunta:"¿Qué debes respetar?",
+opciones:["Señales viales","Nada","Semáforos apagados"],
+correcta:"Señales viales"
+},
+{
+pregunta:"¿Qué salva vidas?",
+opciones:["Casco","Gorra","Sandalias"],
+correcta:"Casco"
+},
+{
+pregunta:"¿Qué hacer en lluvia?",
+opciones:["Bajar velocidad","Acelerar","Cerrar ojos"],
+correcta:"Bajar velocidad"
+},
+{
+pregunta:"¿Qué evita choques?",
+opciones:["Precaución","Imprudencia","Alcohol"],
+correcta:"Precaución"
+}
+];
+
+let actual = 0;
+let puntos = 0;
+
+function iniciarJuego(){
+actual = 0;
+puntos = 0;
+mostrarPregunta();
+}
+
+function mostrarPregunta(){
+
+if(actual >= preguntas.length){
+document.getElementById("preguntaJuego").innerHTML=" Juego terminado";
+document.getElementById("opcionesJuego").innerHTML="";
+document.getElementById("resultadoFinal").innerHTML="Obtuviste "+puntos+" de 8 puntos";
+return;
+}
+
+let p = preguntas[actual];
+
+document.getElementById("preguntaJuego").innerHTML=(actual+1)+". "+p.pregunta;
+
+let html="";
+
+p.opciones.forEach(op=>{
+html += `
+<button class="quiz-btn" onclick="responder('${op}')">
+${op}
+</button>
+`;
+});
+
+document.getElementById("opcionesJuego").innerHTML=html;
+document.getElementById("puntosJuego").innerHTML=puntos;
+}
+
+function responder(opcion){
+
+if(opcion === preguntas[actual].correcta){
+
+document.getElementById("resultadoFinal").innerHTML="✅ ¡Correcto!";
+puntos++;
+
+}else{
+
+document.getElementById("resultadoFinal").innerHTML="❌ Incorrecto";
+
+}
+
+document.getElementById("puntosJuego").innerHTML=puntos;
+
+actual++;
+
+setTimeout(()=>{
+document.getElementById("resultadoFinal").innerHTML="";
+mostrarPregunta();
+},700);
+
+}
+
+
+</script>
+<img src="logo2.png" class="logo-bottom">
+</body>
+</html>
